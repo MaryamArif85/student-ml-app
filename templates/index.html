@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h2>📚 Student Marks Predictor</h2>
+            <p class="subtitle">Enter study hours to predict marks</p>
+
+            <form id="predictForm" method="POST" action="/predict">
+                <label>Study Hours</label>
+                <input type="number" id="hours" name="hours" placeholder="e.g. 5" step="0.1" min="0" max="24" value="{{ hours if hours else '' }}" required>
+                <button type="submit">Predict Marks</button>
+            </form>
+
+            {% if prediction is defined and prediction is not none %}
+            <div class="result">
+                Predicted Marks for {{ hours }} hours: <span>{{ prediction }}</span> / 100
+            </div>
+            <div class="bar-container">
+                <div class="bar" style="width: {{ prediction }}%"></div>
+            </div>
+            <p class="message" id="message"></p>
+            {% endif %}
+        </div>
+        <p class="footer">Machine Learning • Linear Regression • Flask</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
