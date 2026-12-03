@@ -22,4 +22,4 @@ Thumbs.db
 *.tmp
 
 # Model - keep this if you want to retrain, remove if you want to push model
-# model/
+ model/
